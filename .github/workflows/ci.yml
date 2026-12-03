@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux GUI deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libgl1-mesa-dev
+      - name: Tests
+        run: cargo test --lib
+      - name: Release build
+        run: cargo build --release
+      - name: Headless selftest
+        run: cargo run --release -- --selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memeforge-${{ matrix.os }}
+          path: |
+            target/release/memeforge-studio
+            target/release/memeforge-studio.exe
+            assets/**
+          if-no-files-found: ignore

@@ -1,0 +1,5 @@
+target/
+memeforge-config.json
+*.log
+.DS_Store
+dist/

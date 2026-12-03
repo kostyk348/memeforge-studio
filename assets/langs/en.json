@@ -1,0 +1,17 @@
+{
+  "code": "en",
+  "name": "English",
+  "script": "latn",
+  "has_case": true,
+  "stopwords": ["the","a","an","and","or","of","to","in","is","are","was","were","be","been","for","on","at","by","with","from","as","that","this","it","its","not","but","have","has","had","will","would","can","could","should","may","might","do","does","did","we","they","he","she","you","i","his","her","their","our","your","my","me","him","them","us","which","who","whom","what","when","where","why","how","than","then","there","here","about","into","over","after","before","also","just","more","most","some","any","all","no","if","so","such","up","out","one","two","new","said","says","according","reported"],
+  "months": {"january":1,"february":2,"march":3,"april":4,"may":5,"june":6,"july":7,"august":8,"september":9,"october":10,"november":11,"december":12,"jan":1,"feb":2,"mar":3,"apr":4,"jun":6,"jul":7,"aug":8,"sep":9,"sept":9,"oct":10,"nov":11,"dec":12},
+  "sentence_end": [".", "!", "?", "…"],
+  "quote_pairs": [["\"", "\""], ["“", "”"], ["‘", "’"]],
+  "emotional_markers": ["shock","sensational","catastroph","scandal","urgent","exclusive","horror","unbelievable","unprecedented","record","secret","exposed","collapse","panic","brutal","hoax","fake","outrage"],
+  "entity_hints": {
+    "org": ["inc","corp","ltd","llc","plc","gmbh","bank","fund","ministry","committee","court","agency","university","institute"],
+    "place": ["city","county","district","region","street","avenue","square","river","sea","mount"],
+    "event": ["conference","summit","championship","olympiad","festival","election","forum","expo"]
+  },
+  "date_tokens": {"year": "", "month": "", "day": ""}
+}
